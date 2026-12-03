@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e21"><title>签约大厅 · 绿茵签约模拟器</title><meta name="release" content="2.0.0-web.1"><link rel="icon" href="assets/icons/credit.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<header class="game-bar">
+  <button class="wallet" data-action="recharge" title="模拟金币充值" aria-label="打开模拟金币商城"><img src="assets/icons/credit.svg" alt="金币"><b data-role="coin-balance"></b></button>
+  <div class="bar-seam"></div><h1 data-role="title">特级经纪人</h1>
+  <nav data-role="navigation" aria-label="游戏导航"></nav>
+  <button data-action="recharge" class="toolbar-icon public-launcher" title="金币商城" aria-label="金币商城">商城</button>
+  <button data-action="menu" class="toolbar-icon public-launcher" title="辅助菜单" aria-label="辅助菜单">菜单</button>
+</header>
+<main id="main" tabindex="-1"><div class="notice" data-role="notice" hidden></div>
+<section data-role="page" aria-label="当前页面"><p>正在载入卡池…</p></section>
+</main>
+<footer class="game-footer"><button data-action="back" class="game-button"><i class="arrow left"></i>返回</button><small class="web-disclaimer">非官方足球签约模拟器 · 虚拟充值，无真实支付</small></footer>
+<dialog data-component="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button data-action="close" aria-label="关闭">×</button></div><div data-role="modal-body"></div></dialog>
+<dialog data-component="result" class="result-modal" aria-labelledby="result-title"><div class="modal-head"><h2 id="result-title">获得球员</h2><button data-action="finish-result" aria-label="关闭结果">×</button></div><div data-role="result-body"></div></dialog>
+<dialog data-component="pack" aria-labelledby="pack-title"></dialog>
+<div data-role="toast" role="status" aria-live="polite"></div>
+<input type="file" accept=".json,application/json" data-role="import-file" hidden>
+<noscript>请启用浏览器 JavaScript 以运行本地模拟器。</noscript>
+<script>
+  (() => {
+    const page = document.querySelector('[data-role="page"]');
+    function startupError(event) {
+      const script = event.target instanceof HTMLScriptElement;
+      if (!script && !event.message) return;
+      const reason = script ? "无法读取 " + event.target.getAttribute("src") : event.message;
+      page.textContent = "启动失败 · " + reason;
+      page.setAttribute("role", "alert");
+      window.removeEventListener("error", startupError, true);
+    }
+    window.addEventListener("error", startupError, true);
+    window.addEventListener("load", () => window.removeEventListener("error", startupError, true), { once: true });
+  })();
+</script>
+<script src="js/config.js"></script><script src="js/analytics.js"></script><script src="js/engine.js"></script><script src="js/storage.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/pages.js"></script><script src="js/app.js"></script></body></html>
